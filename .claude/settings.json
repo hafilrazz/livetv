@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:virextv.live)",
+      "Bash(curl -sL --max-time 20 https://virextv.live/)",
+      "Bash(npm install *)",
+      "Bash(npm approve-scripts *)",
+      "Bash(npx tsc *)",
+      "Bash(npm run *)",
+      "Bash(curl -sL --max-time 30 https://iptv-org.github.io/iptv/countries/in.m3u)",
+      "Bash(curl -sL --max-time 30 https://iptv-org.github.io/api/streams.json)",
+      "Bash(python -c ' *)",
+      "Bash(curl -sL --max-time 30 \"https://iptv-org.github.io/api/channels.json\" -o /tmp/channels.json)",
+      "Bash(curl -sL --max-time 30 \"https://iptv-org.github.io/api/channels.json\" -o ch.json)",
+      "Bash(curl -sL --max-time 30 \"https://iptv-org.github.io/api/streams.json\" -o st.json)",
+      "Bash(curl -sL --max-time 30 \"https://iptv-org.github.io/channels/in/HungamaTV\")",
+      "Bash(curl -sL --max-time 30 \"https://iptv-org.github.io/channels/in/HungamaTV\" -o hung.html)",
+      "Bash(curl -sL --max-time 30 \"https://raw.githubusercontent.com/iptv-org/iptv/master/streams/in.m3u\")",
+      "Bash(python -)"
+    ]
+  }
+}

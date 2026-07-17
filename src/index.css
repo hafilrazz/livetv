@@ -1,0 +1,372 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #050505;
+  --color-surface: #101010;
+  --color-surface-2: #181818;
+  --color-foreground: #f5f5f5;
+  --color-muted: #8a8a8a;
+  --color-brand: #e11d48;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  /* Extra small phones (~360px+) — used as xs: */
+  --breakpoint-xs: 400px;
+}
+
+html {
+  /* Prevent iOS zoom jank; smooth scroll for in-page jumps */
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  min-height: 100dvh;
+}
+
+html,
+body {
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* Mobile: reduce overscroll glow / rubber-band side effects */
+  overscroll-behavior-y: none;
+  /* Windows touch / trackpad */
+  touch-action: manipulation;
+}
+
+/* Safe area for notched phones + Windows tablet modes */
+.safe-top {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.safe-x {
+  padding-left: max(1rem, env(safe-area-inset-left, 0px));
+  padding-right: max(1rem, env(safe-area-inset-right, 0px));
+}
+
+/* Thin dark scrollbars (Windows desktop) */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #333 transparent;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 4px;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+/* Ambient page glow */
+.page-glow {
+  background:
+    radial-gradient(ellipse 90% 45% at 50% -15%, rgba(225, 29, 72, 0.16), transparent 55%),
+    radial-gradient(ellipse 45% 30% at 95% 8%, rgba(99, 102, 241, 0.09), transparent 50%),
+    radial-gradient(ellipse 40% 25% at 5% 60%, rgba(225, 29, 72, 0.04), transparent 45%),
+    var(--color-background);
+}
+
+/* Card entrance */
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.card-in {
+  animation: card-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Skeleton shimmer */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+.skeleton {
+  background: linear-gradient(90deg, #141414 0%, #1f1f1f 40%, #141414 80%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+  border-radius: 1rem;
+}
+
+@keyframes fav-pop {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.35);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+.fav-pop {
+  animation: fav-pop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes live-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgba(239, 68, 68, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+  }
+}
+.live-dot {
+  animation: live-ring 1.6s ease-out infinite;
+}
+
+@keyframes modal-backdrop {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes modal-panel {
+  from {
+    opacity: 0;
+    transform: translateY(28px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.modal-backdrop {
+  animation: modal-backdrop 0.22s ease-out both;
+}
+.modal-panel {
+  animation: modal-panel 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes toast-out {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+  }
+}
+.toast-in {
+  animation: toast-in 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.toast-out {
+  animation: toast-out 0.22s ease-in both;
+}
+
+@keyframes badge-bump {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.08);
+  }
+}
+.badge-bump {
+  animation: badge-bump 0.35s ease;
+}
+
+@keyframes gradient-shift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+.hero-gradient {
+  background: linear-gradient(105deg, #f5f5f5 0%, #e11d48 40%, #a78bfa 70%, #f5f5f5 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradient-shift 8s ease infinite;
+}
+
+.pill-active {
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12), 0 4px 20px rgba(225, 29, 72, 0.15);
+}
+
+/* Touch-friendly min size */
+.tap-target {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+/* Channel cards */
+.channel-card {
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    box-shadow 0.25s ease;
+}
+.channel-card:active {
+  transform: scale(0.97);
+  background: #1a1a1a;
+}
+.channel-card .play-overlay {
+  opacity: 0;
+  transform: scale(0.85);
+  transition:
+    opacity 0.2s ease,
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.channel-card:focus-visible .play-overlay {
+  opacity: 1;
+  transform: scale(1);
+}
+.channel-card .logo-wrap {
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Hover only when device supports hover (desktop Windows/mac) */
+@media (hover: hover) and (pointer: fine) {
+  .channel-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(255, 255, 255, 0.18);
+    background: #1a1a1a;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(225, 29, 72, 0.12);
+  }
+  .channel-card:hover .play-overlay {
+    opacity: 1;
+    transform: scale(1);
+  }
+  .channel-card:hover .logo-wrap {
+    transform: scale(1.06);
+  }
+  .channel-card:active {
+    transform: translateY(-1px) scale(0.98);
+  }
+}
+
+/* On touch devices always show a subtle play affordance on press */
+@media (hover: none) {
+  .channel-card:active .play-overlay {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Sticky header glass */
+.app-header {
+  backdrop-filter: blur(16px) saturate(1.2);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2);
+}
+
+/* Mobile bottom bar */
+.mobile-dock {
+  backdrop-filter: blur(20px) saturate(1.3);
+  -webkit-backdrop-filter: blur(20px) saturate(1.3);
+  box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.45);
+}
+
+/* Player: mobile sheet feel */
+@media (max-width: 640px) {
+  .modal-backdrop {
+    align-items: flex-end;
+    padding: 0 !important;
+  }
+  .modal-panel {
+    max-width: 100% !important;
+    border-radius: 1.25rem 1.25rem 0 0 !important;
+    max-height: 100dvh;
+  }
+  @keyframes modal-panel {
+    from {
+      opacity: 0;
+      transform: translateY(40%);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+:focus-visible {
+  outline: 2px solid rgba(225, 29, 72, 0.75);
+  outline-offset: 2px;
+}
+
+/* Windows high-contrast / selection */
+::selection {
+  background: rgba(225, 29, 72, 0.35);
+  color: #fff;
+}
+
+/* Prevent accidental text select on UI chrome */
+.ui-chrome {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-in,
+  .skeleton,
+  .fav-pop,
+  .live-dot,
+  .modal-backdrop,
+  .modal-panel,
+  .toast-in,
+  .toast-out,
+  .badge-bump,
+  .hero-gradient {
+    animation: none !important;
+  }
+  .channel-card,
+  .channel-card .play-overlay,
+  .channel-card .logo-wrap {
+    transition: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
